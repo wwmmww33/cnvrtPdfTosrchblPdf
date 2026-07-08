@@ -1,0 +1,26 @@
+# بيئة بايثون الافتراضية
+.venv/
+
+# النسخ المحمولة الكبيرة من Tesseract/Ghostscript - أعد توليدها عبر
+# scripts/setup_vendor.ps1
+vendor/
+
+# نواتج البناء - أعد توليدها عبر scripts/build.ps1
+build/
+dist/
+*.spec
+
+# ملفات تحميل مؤقتة
+downloads/
+
+# ملفات اختبار مؤقتة
+testdata/
+scratch_text.txt
+
+# بايثون
+__pycache__/
+*.pyc
+
+# محرر/نظام
+.vscode/
+Thumbs.db

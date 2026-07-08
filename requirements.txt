@@ -1,0 +1,3 @@
+ocrmypdf
+pyinstaller
+pyinstaller-hooks-contrib
