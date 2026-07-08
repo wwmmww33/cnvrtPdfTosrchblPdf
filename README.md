@@ -11,8 +11,9 @@ Tesseract OCR للتعرف على النصوص و Ghostscript لمعالجة ا�
 
 ## الاستخدام (بعد البناء)
 
-1. انسخ مجلد `dist\PDF2SearchablePortable` بالكامل إلى أي مكان أو أي جهاز.
-2. شغّل `PDF2SearchablePortable.exe`.
+1. انسخ ملف `dist\PDF2SearchablePortable.exe` (ملف واحد فقط) إلى أي مكان أو أي جهاز.
+2. شغّل `PDF2SearchablePortable.exe`. أول تشغيل قد يستغرق بضع ثوانٍ إضافية لأن
+   التطبيق يستخرج نفسه إلى مجلد مؤقت قبل فتح الواجهة.
 3. اضغط "استعراض..." واختر المجلد الذي يحتوي ملفات PDF.
 4. اختر اللغة (الافتراضي: العربية + الإنجليزية) واضغط "بدء التحويل".
 5. ستظهر الملفات الناتجة بجانب كل ملف أصلي باسم `اسم_الملف_ocr.pdf`.
@@ -53,8 +54,10 @@ powershell -ExecutionPolicy Bypass -File scripts\setup_vendor.ps1
 powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
-الناتج النهائي: `dist\PDF2SearchablePortable\` (حجمه تقريباً 480 ميجابايت،
-معظمه محرك Tesseract و Ghostscript والمكتبات المطلوبة لتشغيلهما).
+الناتج النهائي: ملف واحد `dist\PDF2SearchablePortable.exe` (حجمه تقريباً
+190 ميجابايت، معظمه محرك Tesseract و Ghostscript والمكتبات المطلوبة
+لتشغيلهما). عند كل تشغيل يستخرج التطبيق نفسه مؤقتاً إلى مجلد فرعي داخل
+`%TEMP%` وينظّفه تلقائياً عند الإغلاق الطبيعي.
 
 ## ملاحظات مهمة
 

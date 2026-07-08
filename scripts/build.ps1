@@ -23,10 +23,9 @@ Remove-Item -Recurse -Force "$root\dist" -ErrorAction SilentlyContinue
 & $venvPython -m PyInstaller `
     --name "PDF2SearchablePortable" `
     --noconsole `
-    --onedir `
+    --onefile `
     --clean `
     --noconfirm `
-    --contents-directory "." `
     --additional-hooks-dir "$root\pyinstaller_hooks" `
     --add-data "$root\vendor;vendor" `
     "$root\src\app.py"
@@ -38,7 +37,7 @@ if ($LASTEXITCODE -ne 0) {
 
 Write-Output ""
 Write-Output "تم البناء بنجاح."
-Write-Output "التطبيق المحمول موجود في المجلد: dist\PDF2SearchablePortable"
-Write-Output "شغّل الملف: dist\PDF2SearchablePortable\PDF2SearchablePortable.exe"
-Write-Output "لنقل التطبيق إلى أي جهاز آخر، انسخ مجلد dist\PDF2SearchablePortable كاملاً."
+Write-Output "الملف التنفيذي المحمول: dist\PDF2SearchablePortable.exe"
+Write-Output "لنقل التطبيق إلى أي جهاز آخر، انسخ هذا الملف فقط."
+Write-Output "ملاحظة: عند كل تشغيل يستخرج التطبيق نفسه إلى مجلد مؤقت، لذا أول تشغيل قد يستغرق بضع ثوانٍ إضافية."
 
