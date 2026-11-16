@@ -23,6 +23,7 @@ from PIL import Image, ImageSequence
 import pypdfium2 as pdfium
 
 import vendor_setup
+from text_layer import rewrite_text_layer
 
 OUTPUT_SUFFIX = "_ocr"
 SOURCE_EXTENSIONS = (".pdf", ".tif", ".tiff")
@@ -183,12 +184,17 @@ def _ocr_page(image_path: Path, out_stem: Path, languages: str) -> tuple[Path, s
     vendor = vendor_setup.configure_environment()
     tesseract_exe = vendor.get("tesseract") or "tesseract.exe"
     result = _run([
-        tesseract_exe, str(image_path), str(out_stem), "-l", languages, "pdf", "txt",
+        tesseract_exe, str(image_path), str(out_stem), "-l", languages, "pdf", "txt", "hocr",
     ])
     page_pdf = out_stem.with_suffix(".pdf")
     page_txt = out_stem.with_suffix(".txt")
+    page_hocr = out_stem.with_suffix(".hocr")
     if result.returncode != 0 or not page_pdf.exists():
         raise InputFileError(f"فشل التعرف الضوئي: {result.stderr.decode(errors='ignore')[:300]}")
+    # طبقة Tesseract تجعل الكلمات العربية تُنسخ مقلوبة الحروف في Acrobat وغيره؛
+    # نعيد بناءها بالترتيب القياسي (انظر text_layer.py). إن فشل ذلك نُبقي الأصلية.
+    if page_hocr.exists():
+        rewrite_text_layer(page_pdf, page_hocr)
     text = page_txt.read_text(encoding="utf-8", errors="ignore") if page_txt.exists() else ""
     return page_pdf, text
 
