@@ -6,8 +6,9 @@
 و TIFF بداخله وداخل المجلدات الفرعية، ويحفظ نسخة جديدة قابلة للبحث بجانب
 كل ملف أصلي (بنفس الاسم + `_ocr` والامتداد `.pdf`).
 
-يعتمد التطبيق على [ocrmypdf](https://ocrmypdf.readthedocs.io/) مع محرك
-Tesseract OCR للتعرف على النصوص و Ghostscript لمعالجة الصفحات، وكلاهما مرفق
+يعتمد التطبيق على محرك Tesseract OCR للتعرف على النصوص و Ghostscript لتفريغ
+صفحات PDF إلى صور (أما صفحات TIFF فتُقرأ عبر Pillow)، ثم تُدمج الصفحات عبر
+pikepdf. كلا المحرّكين مرفق
 داخل التطبيق نفسه (لا حاجة لتثبيت أي شيء على الجهاز المستهدف).
 
 ## الاستخدام (بعد البناء)
@@ -30,10 +31,13 @@ PDF2SearchablePortable.exe "C:\path\to\folder"
 ```
 src/            كود التطبيق (Python)
   app.py          الواجهة الرسومية (Tkinter) ونقطة الدخول
-  ocr_engine.py   البحث عن ملفات PDF/TIFF، تحويل TIFF عبر img2pdf، وتشغيل ocrmypdf
+  ui_theme.py     الألوان (فاتح/داكن) والخطوط والأيقونات وحفظ الإعدادات
+  ui_widgets.py   عناصر الواجهة العصرية (أزرار، بطاقات، شريط حالة...)
+  ui_bidi.py      تصحيح ترتيب النص المختلط (عربي + إنجليزي) في Tkinter
+  ocr_engine.py   البحث عن ملفات PDF/TIFF وخط المعالجة (Ghostscript/Pillow ← Tesseract ← pikepdf)
   vendor_setup.py يهيئ PATH ليجد Tesseract/Ghostscript المرفقين
 vendor/         نسخ محمولة من Tesseract OCR (مع بيانات العربية) و Ghostscript
-pyinstaller_hooks/  hook مخصص لازم كي يعمل ocrmypdf بشكل صحيح عند التحزيم
+pyinstaller_hooks/  hook قديم خاص بـ ocrmypdf (لم يعد مستخدماً، لا يؤثر على البناء)
 scripts/
   setup_vendor.ps1  يُنزّل ويجهّز مجلد vendor من الصفر (لتحديث الإصدارات)
   build.ps1         يبني نسخة PyInstaller المحمولة في dist\
@@ -57,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build.ps1
 ```
 
 الناتج النهائي: ملف واحد `dist\PDF2SearchablePortable.exe` (حجمه تقريباً
-190 ميجابايت، معظمه محرك Tesseract و Ghostscript والمكتبات المطلوبة
+165 ميجابايت، معظمه محرك Tesseract و Ghostscript والمكتبات المطلوبة
 لتشغيلهما). عند كل تشغيل يستخرج التطبيق نفسه مؤقتاً إلى مجلد فرعي داخل
 `%TEMP%` وينظّفه تلقائياً عند الإغلاق الطبيعي.
 

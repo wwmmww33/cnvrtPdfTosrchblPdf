@@ -1,3 +1,5 @@
-ocrmypdf
+pikepdf
+pypdfium2
+pillow
 pyinstaller
 pyinstaller-hooks-contrib
