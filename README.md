@@ -37,7 +37,6 @@ src/            كود التطبيق (Python)
   ocr_engine.py   البحث عن ملفات PDF/TIFF وخط المعالجة (Ghostscript/Pillow ← Tesseract ← pikepdf)
   vendor_setup.py يهيئ PATH ليجد Tesseract/Ghostscript المرفقين
 vendor/         نسخ محمولة من Tesseract OCR (مع بيانات العربية) و Ghostscript
-pyinstaller_hooks/  hook قديم خاص بـ ocrmypdf (لم يعد مستخدماً، لا يؤثر على البناء)
 scripts/
   setup_vendor.ps1  يُنزّل ويجهّز مجلد vendor من الصفر (لتحديث الإصدارات)
   build.ps1         يبني نسخة PyInstaller المحمولة في dist\

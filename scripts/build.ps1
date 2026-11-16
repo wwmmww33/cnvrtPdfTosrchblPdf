@@ -26,7 +26,6 @@ Remove-Item -Recurse -Force "$root\dist" -ErrorAction SilentlyContinue
     --onefile `
     --clean `
     --noconfirm `
-    --additional-hooks-dir "$root\pyinstaller_hooks" `
     --add-data "$root\vendor;vendor" `
     "$root\src\app.py"
 
